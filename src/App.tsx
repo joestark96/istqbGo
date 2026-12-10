@@ -42,6 +42,7 @@ const MainTabs: React.FC = () => (
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/home" element={<Navigate to="/path" replace />} />
       <Route path="/" element={<Navigate to="/path" replace />} />
+      <Route path="*" element={<Navigate to="/path" replace />} />
     </IonRouterOutlet>
 
     <IonTabBar slot="bottom">
@@ -78,9 +79,14 @@ const MainTabs: React.FC = () => (
   </IonTabs>
 );
 
+const routerBasename =
+  typeof window !== 'undefined' && window.location.pathname.startsWith('/istqbGo/app')
+    ? '/istqbGo/app'
+    : undefined;
+
 const App: React.FC = () => (
   <IonApp>
-    <IonReactRouter>
+    <IonReactRouter basename={routerBasename}>
       <IonRouterOutlet>
         {/* Fullscreen lesson route (without bottom tabs) */}
         <Route path="/lesson/:lessonId" element={<LessonPage />} />

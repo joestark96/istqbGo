@@ -1,39 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>istqbGo | Certificación ISTQB® CTFL v4.0</title>
-    <meta name="description" content="Aprende y certifícate en ISTQB® Certified Tester Foundation Level estilo Duolingo con istqbGo" />
-    
-    <base href="/" />
-    
-    <meta name="color-scheme" content="light dark" />
-    <meta
-      name="viewport"
-      content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="msapplication-tap-highlight" content="no" />
-    
-    <link rel="manifest" href="./manifest.json" />
-    
-    <link rel="shortcut icon" type="image/png" href="./favicon.png" />
-    
-    <!-- add to homescreen for ios -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="istqbGo" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <script type="module" crossorigin src="./assets/index-BX1Fcnf4.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/p-Ct2aBEue-Gm5kNagk.js">
-    <link rel="modulepreload" crossorigin href="./assets/p-ZjP4CjeZ-DJ1DGIsW.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DSzg4pKz.css">
-    <script type="module">import'data:text/javascript,if(!import.meta.resolve)throw Error("import.meta.resolve not supported")';import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
-    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-    <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-CAVOmjAi.js"></script>
-    <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-Ch4LYBFa.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
-  </body>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>istqbGo v1.1.0 — Aprende ISTQB® CTFL v4.0 Jugando</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #58CC02;
+      --green-dark: #46A302;
+      --blue: #1CB0F6;
+      --blue-dark: #1899D6;
+      --orange: #FF9600;
+      --purple: #CE82FF;
+      --bg: #0f171c;
+      --surface: #18252d;
+      --border: #283842;
+      --text: #f3f6f8;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #0f171c 0%, #131f24 55%, #0b1114 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(19, 31, 36, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      object-fit: cover;
+    }
+    .brand-title { font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .version-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(88, 204, 2, 0.16);
+      color: var(--green);
+    }
+    .brand-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--blue-dark);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--green-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(88, 204, 2, 0.14);
+      border: 1px solid rgba(88, 204, 2, 0.35);
+      color: #7ee730;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .hero-otter {
+      width: 128px;
+      height: 128px;
+      border-radius: 28px;
+      margin: 0 auto 20px;
+      display: block;
+      box-shadow: 0 10px 30px rgba(88, 204, 2, 0.25);
+      border: 3px solid var(--green);
+      object-fit: cover;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--green); }
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 30px;
+      font-size: 17px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-cta .btn { padding: 14px 24px; font-size: 15px; }
+
+    /* Features */
+    .features { padding: 40px 0 70px; }
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="./logo.png" alt="istqbGo Logo" />
+        <div>
+          <div class="brand-title">
+            istqbGo <span class="version-pill">v1.1.0</span>
+          </div>
+          <div class="brand-sub">ISTQB® CTFL v4.0 • QA Gamificado</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://github.com/joestark96/istqbGo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          GitHub
+        </a>
+        <a href="https://github.com/joestark96/istqbGo/raw/main/testingo-istqb.apk" class="btn btn-blue">
+          ⬇ Descargar APK
+        </a>
+        <a href="./app/index.html" class="btn btn-green">
+          ▶ Probar Web
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-badge">✨ Versión 1.1.0 Oficial Disponible para Android y Web</div>
+      <img src="./otter-mascot.png" alt="Nutria QA Sanrio" class="hero-otter" />
+      <h1>Domina la Certificación <span>ISTQB® CTFL v4.0</span> Jugando</h1>
+      <p class="hero-desc">
+        Aprende fundamentos de testing, técnicas de caja negra y blanca, gestión de riesgos y enfoques ágiles paso a paso al estilo Duolingo, con tu nutria QA compañera.
+      </p>
+      <div class="hero-cta">
+        <a href="https://github.com/joestark96/istqbGo/raw/main/testingo-istqb.apk" class="btn btn-blue">
+          📱 Descargar APK Android (v1.1.0)
+        </a>
+        <a href="./app/index.html" class="btn btn-green">
+          🌐 Abrir Versión Web
+        </a>
+      </div>
+    </section>
+
+    <section class="features container">
+      <h2 class="section-title">Todo lo que necesitas para aprobar</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-icon">🗺️</span>
+          <h3>Roadmap de 7 Unidades</h3>
+          <p>Desde fundamentos y SDLC hasta técnicas K3 (EP, BVA, Tablas de Decisión) y pruebas en Agile &amp; DevOps.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📚</span>
+          <h3>Sección de Teoría</h3>
+          <p>Guías de estudio estructuradas por capítulo con puntos clave, ejemplos y tips directos de examen.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎯</span>
+          <h3>Simulador Oficial (40 Preguntas)</h3>
+          <p>Cronómetro de 60 minutos, ponderación K1/K2/K3, revisión detallada y umbral oficial del 65%.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌙</span>
+          <h3>Modo Oscuro</h3>
+          <p>Interfaz adaptable clara y oscura para estudiar cómodamente a cualquier hora del día.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔔</span>
+          <h3>Recordatorios Diarios</h3>
+          <p>Notificaciones locales configurables para mantener viva tu racha de estudio sin olvidos.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">💾</span>
+          <h3>Respaldo de Progreso</h3>
+          <p>Exporta e importa tu avance en JSON para guardar tu progreso en Drive o restaurarlo al actualizar el APK.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      istqbGo v1.1.0 • Construido con Ionic + React + Capacitor •
+      <a href="https://github.com/joestark96/istqbGo" style="color: var(--blue);">github.com/joestark96/istqbGo</a>
+    </div>
+  </footer>
+</body>
 </html>
