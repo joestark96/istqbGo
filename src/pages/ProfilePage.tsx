@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { IonPage, IonContent, IonIcon, IonToggle } from '@ionic/react';
+import { IonPage, IonContent, IonIcon, IonToggle, IonAlert } from '@ionic/react';
 import {
   flame,
   trophy,
@@ -40,6 +40,7 @@ export const ProfilePage: React.FC = () => {
   const [checkingUpdate, setCheckingUpdate] = useState<boolean>(false);
   const [updateStatus, setUpdateStatus] = useState<'idle' | 'up-to-date' | 'available' | 'error'>('idle');
   const [remoteVersion, setRemoteVersion] = useState<string | null>(null);
+  const [showResetAlert, setShowResetAlert] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -61,8 +62,8 @@ export const ProfilePage: React.FC = () => {
     { id: 'certified-ready', title: 'ISTQB Certified Ready', desc: 'Aprobaste el simulacro de examen oficial (≥65%)', icon: '🎓' },
   ];
 
-  const completedLessonsCount = Object.keys(progress.completedLessons).length;
-  const passedExamsCount = progress.examAttempts.filter(e => e.passed).length;
+  const completedLessonsCount = Object.keys(progress.completedLessons || {}).length;
+  const passedExamsCount = (progress.examAttempts || []).filter(e => e.passed).length;
 
   const handleToggleDarkMode = () => {
     soundService.playClick();
@@ -131,17 +132,26 @@ export const ProfilePage: React.FC = () => {
     e.target.value = '';
   };
 
-  const handleReset = () => {
-    if (window.confirm('¿Seguro que deseas reiniciar tu progreso?')) {
-      storageService.resetProgress();
-      soundService.playWrong();
-    }
+  const confirmReset = () => {
+    storageService.resetProgress();
+    soundService.playWrong();
+    setShowResetAlert(false);
+    showNotice('Progreso reiniciado. ¡Empiezas con 50 💎!');
   };
 
-  const handleFreeHearts = () => {
-    storageService.refillHearts(0);
-    soundService.playLevelUp();
-    showNotice('¡Vidas recargadas al máximo (5/5)!');
+  const handleRefillHeartsWithGems = () => {
+    if (progress.hearts >= progress.maxHearts) {
+      showNotice('Ya tienes todas tus vidas al máximo (5/5).');
+      return;
+    }
+    const ok = storageService.refillHearts(50);
+    if (ok) {
+      soundService.playLevelUp();
+      showNotice('¡Vidas recargadas al máximo (5/5) por 50 💎!');
+    } else {
+      soundService.playWrong();
+      showNotice(`Necesitas 50 💎 para recargar vidas (tienes ${progress.gems} 💎).`);
+    }
   };
 
   const isNewerVersion = (remote: string, current: string): boolean => {
@@ -499,7 +509,7 @@ export const ProfilePage: React.FC = () => {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
             {allBadges.map(badge => {
-              const isUnlocked = progress.badges.includes(badge.id);
+              const isUnlocked = (progress.badges || []).includes(badge.id);
 
               return (
                 <div
@@ -658,15 +668,23 @@ export const ProfilePage: React.FC = () => {
           {/* Opciones de Reinicio y Ajustes */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <button
-              onClick={handleFreeHearts}
+              onClick={handleRefillHeartsWithGems}
+              disabled={progress.hearts >= progress.maxHearts || progress.gems < 50}
               className="duo-btn duo-btn-secondary"
-              style={{ padding: '12px', fontSize: '14px' }}
+              style={{
+                padding: '12px',
+                fontSize: '14px',
+                opacity: progress.hearts >= progress.maxHearts || progress.gems < 50 ? 0.5 : 1,
+              }}
             >
-              ❤️ Rellenar Vidas al Máximo (5/5)
+              ❤️ Rellenar Vidas al Máximo (50 💎)
             </button>
 
             <button
-              onClick={handleReset}
+              onClick={() => {
+                soundService.playClick();
+                setShowResetAlert(true);
+              }}
               className="duo-btn duo-btn-ghost"
               style={{ padding: '12px', fontSize: '14px', color: '#FF4B4B' }}
             >
@@ -674,6 +692,24 @@ export const ProfilePage: React.FC = () => {
             </button>
           </div>
         </div>
+
+        <IonAlert
+          isOpen={showResetAlert}
+          onDidDismiss={() => setShowResetAlert(false)}
+          header="¿Reiniciar todo el progreso?"
+          message="Se borrarán tus XP, lecciones completadas, racha de días (volverá a 0), medallas e historial. Tus gemas iniciarán en 50 💎. Esta acción no se puede deshacer."
+          buttons={[
+            {
+              text: 'Cancelar',
+              role: 'cancel',
+            },
+            {
+              text: 'Sí, reiniciar',
+              role: 'destructive',
+              handler: confirmReset,
+            },
+          ]}
+        />
       </IonContent>
     </IonPage>
   );

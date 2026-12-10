@@ -58,7 +58,7 @@ export const MatchingPairsExercise: React.FC<Props> = ({ question, disabled, onA
       // Si se completaron todas las parejas
       if (updated.length === question.pairs.length) {
         setTimeout(() => {
-          onAnswer(mistakes === 0, '¡Todos los pares fueron emparejados correctamente!');
+          onAnswer(true, '¡Todos los pares fueron emparejados correctamente!');
         }, 400);
       }
     } else {
@@ -76,7 +76,7 @@ export const MatchingPairsExercise: React.FC<Props> = ({ question, disabled, onA
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%', maxWidth: '640px', margin: '0 auto' }}>
-      <h2 style={{ fontSize: '19px', fontWeight: 800, color: '#3c3c3c', margin: '0 0 10px' }}>
+      <h2 style={{ fontSize: '19px', fontWeight: 800, color: 'var(--app-text)', margin: '0 0 10px' }}>
         {question.prompt}
       </h2>
 

@@ -57,10 +57,7 @@ export const PathPage: React.FC = () => {
       soundService.playClick();
       const id = selectedLesson.lesson.id;
       setSelectedLesson(null);
-      // Pequeño timeout para que el modal se cierre suavemente sin bloquear el DOM
-      setTimeout(() => {
-        navigate(`/lesson/${id}`);
-      }, 50);
+      navigate(`/lesson/${id}`);
     }
   };
 

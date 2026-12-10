@@ -5,11 +5,11 @@ const HEART_REGEN_MS = 15 * 60 * 1000; // 15 minutos por corazón
 
 const DEFAULT_PROGRESS: UserProgress = {
   xp: 0,
-  gems: 100,
+  gems: 50,
   hearts: 5,
   maxHearts: 5,
   lastHeartRegen: Date.now(),
-  streakDays: 1,
+  streakDays: 0,
   lastActiveDate: new Date().toISOString().split('T')[0],
   completedLessons: {},
   unlockedUnits: ['unit-1'],
@@ -172,6 +172,17 @@ class StorageService {
       completedAt: new Date().toISOString(),
     };
 
+    const today = new Date().toISOString().split('T')[0];
+    if (this.progress.streakDays === 0 || this.progress.lastActiveDate !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+      if (this.progress.lastActiveDate === yesterday && this.progress.streakDays > 0) {
+        this.progress.streakDays += 1;
+      } else if (this.progress.streakDays === 0) {
+        this.progress.streakDays = 1;
+      }
+      this.progress.lastActiveDate = today;
+    }
+
     this.progress.xp += xp;
     this.progress.gems += gems;
     this.progress.leaguePoints += xp;
@@ -249,8 +260,18 @@ class StorageService {
   }
 
   public resetProgress(): void {
-    this.progress = { ...DEFAULT_PROGRESS };
-    this.applyDarkMode(false);
+    const keepDarkMode = !!this.progress.darkMode;
+    this.progress = {
+      ...DEFAULT_PROGRESS,
+      lastHeartRegen: Date.now(),
+      lastActiveDate: new Date().toISOString().split('T')[0],
+      completedLessons: {},
+      unlockedUnits: ['unit-1'],
+      badges: ['welcome-tester'],
+      darkMode: keepDarkMode,
+      examAttempts: [],
+    };
+    this.applyDarkMode(keepDarkMode);
     this.saveProgress();
   }
 }

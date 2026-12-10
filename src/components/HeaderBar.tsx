@@ -38,11 +38,6 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ showBack = false, onBack }
     }
   };
 
-  const handleFreePractice = () => {
-    storageService.rewardFreeHeart();
-    soundService.playCorrect();
-  };
-
   return (
     <>
       <IonHeader className="ion-no-border" style={{ borderBottom: '2px solid var(--app-border)', backgroundColor: 'var(--app-surface)' }}>
@@ -198,14 +193,14 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ showBack = false, onBack }
 
       {/* Modal de Vidas / Recarga */}
       <IonModal isOpen={showHeartsModal} onDidDismiss={() => setShowHeartsModal(false)} className="hearts-modal">
-        <IonContent className="ion-padding" style={{ '--background': '#ffffff' } as React.CSSProperties}>
+        <IonContent className="ion-padding" style={{ '--background': 'var(--app-surface)' } as React.CSSProperties}>
           <div style={{ textAlign: 'center', padding: '24px 12px', maxWidth: '360px', margin: '0 auto' }}>
             <TestyMascot mood={progress.hearts > 0 ? 'happy' : 'sad'} size={110} bubbleText={progress.hearts === 0 ? '¡Necesitas vidas para continuar!' : '¡Mantén tus vidas al máximo!'} />
             
-            <h2 style={{ fontWeight: 800, color: '#3c3c3c', marginTop: '16px', fontSize: '22px' }}>
+            <h2 style={{ fontWeight: 800, color: 'var(--app-text)', marginTop: '16px', fontSize: '22px' }}>
               Tienes {progress.hearts} de {progress.maxHearts} vidas
             </h2>
-            <p style={{ color: '#777', fontSize: '14px', lineHeight: '1.4' }}>
+            <p style={{ color: 'var(--app-text-muted)', fontSize: '14px', lineHeight: '1.4' }}>
               Las vidas te permiten responder preguntas sin límite. Se regenera 1 vida cada 15 minutos automáticamente.
             </p>
 
@@ -223,13 +218,11 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ showBack = false, onBack }
                 Recargar Vidas al Máximo (50 💎)
               </button>
 
-              <button
-                onClick={handleFreePractice}
-                className="duo-btn duo-btn-secondary"
-                style={{ padding: '12px', fontSize: '14px' }}
-              >
-                🎁 Regalo: +1 Vida Gratis
-              </button>
+              {progress.hearts < progress.maxHearts && progress.gems < 50 && (
+                <p style={{ margin: 0, fontSize: '12.5px', color: '#FF4B4B', fontWeight: 700 }}>
+                  Te faltan {50 - progress.gems} 💎 para recargar al máximo.
+                </p>
+              )}
 
               <button
                 onClick={() => setShowHeartsModal(false)}

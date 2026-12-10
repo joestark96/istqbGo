@@ -245,8 +245,11 @@ ion-tab-bar {
 ion-tab-button {
   --color: #AFAFAF;
   --color-selected: #58CC02;
+  --padding-start: 2px;
+  --padding-end: 2px;
+  min-width: 0;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 /* Scrollbar customization */

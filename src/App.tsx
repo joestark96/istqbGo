@@ -42,7 +42,6 @@ const MainTabs: React.FC = () => (
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/home" element={<Navigate to="/path" replace />} />
       <Route path="/" element={<Navigate to="/path" replace />} />
-      <Route path="*" element={<Navigate to="/path" replace />} />
     </IonRouterOutlet>
 
     <IonTabBar slot="bottom">
