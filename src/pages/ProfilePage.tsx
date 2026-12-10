@@ -638,35 +638,21 @@ export const ProfilePage: React.FC = () => {
               </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              <button
-                onClick={handleCheckUpdate}
-                disabled={checkingUpdate}
-                className="duo-btn duo-btn-secondary"
-                style={{
-                  padding: '11px 12px',
-                  fontSize: '12.5px',
-                  gap: '6px',
-                  opacity: checkingUpdate ? 0.6 : 1,
-                }}
-              >
-                <IonIcon icon={refreshOutline} style={{ fontSize: '17px' }} />
-                {checkingUpdate ? 'Buscando...' : 'Buscar versión'}
-              </button>
-
-              <button
-                onClick={() => handleDownloadApk(remoteVersion || pkg.version)}
-                className="duo-btn duo-btn-primary"
-                style={{
-                  padding: '11px 12px',
-                  fontSize: '12.5px',
-                  gap: '6px',
-                }}
-              >
-                <IonIcon icon={downloadOutline} style={{ fontSize: '17px' }} />
-                Descargar APK
-              </button>
-            </div>
+            <button
+              onClick={handleCheckUpdate}
+              disabled={checkingUpdate}
+              className="duo-btn duo-btn-secondary"
+              style={{
+                width: '100%',
+                padding: '11px 14px',
+                fontSize: '13.5px',
+                gap: '8px',
+                opacity: checkingUpdate ? 0.6 : 1,
+              }}
+            >
+              <IonIcon icon={refreshOutline} style={{ fontSize: '18px' }} />
+              {checkingUpdate ? 'Verificando versión...' : 'Verificar si hay nueva versión'}
+            </button>
           </div>
 
           {/* Opciones de Reinicio y Ajustes */}
