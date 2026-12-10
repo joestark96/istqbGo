@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { IonPage, IonContent, IonIcon } from '@ionic/react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { IonPage, IonContent, IonIcon, useIonViewWillEnter } from '@ionic/react';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { closeOutline, heart, star, trophy, diamond, flame } from 'ionicons/icons';
 import confetti from 'canvas-confetti';
 import { SYLLABUS_UNITS } from '../data/syllabusData';
@@ -17,6 +17,7 @@ import { TestyMascot } from '../components/TestyMascot';
 export const LessonPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [unit, setUnit] = useState<Unit | null>(null);
@@ -29,7 +30,7 @@ export const LessonPage: React.FC = () => {
   const [isFinished, setIsFinished] = useState<boolean>(false);
   const [isHeartOut, setIsHeartOut] = useState<boolean>(false);
 
-  useEffect(() => {
+  const resetAndLoadLesson = useCallback(() => {
     // Resetear todo el estado de la lección para permitir repeticiones limpias
     setCurrentIndex(0);
     setIsAnswered(false);
@@ -50,6 +51,14 @@ export const LessonPage: React.FC = () => {
       }
     }
   }, [lessonId]);
+
+  useEffect(() => {
+    resetAndLoadLesson();
+  }, [resetAndLoadLesson, location.key]);
+
+  useIonViewWillEnter(() => {
+    resetAndLoadLesson();
+  });
 
   if (!lesson || !unit) {
     return (

@@ -298,12 +298,12 @@ export const PathPage: React.FC = () => {
         <IonModal
           isOpen={!!selectedLesson}
           onDidDismiss={() => setSelectedLesson(null)}
-          breakpoints={[0, 0.5, 0.7]}
-          initialBreakpoint={0.5}
-          style={{ '--border-radius': '24px 24px 0 0' }}
+          breakpoints={[0, 0.7, 0.9]}
+          initialBreakpoint={0.7}
+          style={{ '--border-radius': '24px 24px 0 0' } as React.CSSProperties}
         >
           {selectedLesson && (
-            <div style={{ padding: '24px 20px', textAlign: 'center', background: '#FFFFFF', height: '100%' }}>
+            <div style={{ padding: '24px 20px 40px', textAlign: 'center', background: 'var(--app-surface)', color: 'var(--app-text)', height: '100%', overflowY: 'auto' }}>
               <div
                 style={{
                   width: '40px',
@@ -331,10 +331,10 @@ export const PathPage: React.FC = () => {
                 <IonIcon icon={selectedLesson.isLocked ? lockClosed : play} style={{ fontSize: '32px' }} />
               </div>
 
-              <h2 style={{ fontSize: '22px', fontWeight: 900, color: '#3C3C3C', margin: '0 0 6px' }}>
+              <h2 style={{ fontSize: '22px', fontWeight: 900, color: 'var(--app-text)', margin: '0 0 6px' }}>
                 {selectedLesson.lesson.title}
               </h2>
-              <p style={{ fontSize: '14px', color: '#777', margin: '0 0 16px' }}>
+              <p style={{ fontSize: '14px', color: 'var(--app-text-muted)', margin: '0 0 16px' }}>
                 {selectedLesson.lesson.subtitle}
               </p>
 
