@@ -156,6 +156,21 @@ export const ProfilePage: React.FC = () => {
     return false;
   };
 
+  const handleDownloadApk = (targetVersion: string = pkg.version) => {
+    soundService.playClick();
+    const apkUrl = `https://github.com/joestark96/istqbGo/raw/main/releases/istqbgo-v${targetVersion}.apk`;
+    const link = document.createElement('a');
+    link.href = apkUrl;
+    link.setAttribute('download', `istqbgo-v${targetVersion}.apk`);
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => {
+      window.location.href = apkUrl;
+    }, 300);
+  };
+
   const handleCheckUpdate = async () => {
     soundService.playClick();
     setCheckingUpdate(true);
@@ -596,16 +611,14 @@ export const ProfilePage: React.FC = () => {
                 <span>
                   🚀 ¡Nueva versión disponible! Actual: <strong>v{pkg.version}</strong> → Nueva: <strong>v{remoteVersion}</strong>
                 </span>
-                <a
-                  href="https://github.com/joestark96/istqbGo/raw/main/testingo-istqb.apk"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={() => handleDownloadApk(remoteVersion || pkg.version)}
                   className="duo-btn duo-btn-primary"
-                  style={{ padding: '10px 14px', fontSize: '13px', gap: '6px', textDecoration: 'none' }}
+                  style={{ padding: '10px 14px', fontSize: '13px', gap: '6px' }}
                 >
                   <IonIcon icon={downloadOutline} style={{ fontSize: '17px' }} />
                   Descargar nuevo APK (v{remoteVersion})
-                </a>
+                </button>
               </div>
             )}
 
@@ -625,20 +638,35 @@ export const ProfilePage: React.FC = () => {
               </div>
             )}
 
-            <button
-              onClick={handleCheckUpdate}
-              disabled={checkingUpdate}
-              className="duo-btn duo-btn-secondary"
-              style={{
-                padding: '11px 14px',
-                fontSize: '13.5px',
-                gap: '8px',
-                opacity: checkingUpdate ? 0.6 : 1,
-              }}
-            >
-              <IonIcon icon={refreshOutline} style={{ fontSize: '18px' }} />
-              {checkingUpdate ? 'Verificando versión...' : 'Verificar si hay nueva versión'}
-            </button>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              <button
+                onClick={handleCheckUpdate}
+                disabled={checkingUpdate}
+                className="duo-btn duo-btn-secondary"
+                style={{
+                  padding: '11px 12px',
+                  fontSize: '12.5px',
+                  gap: '6px',
+                  opacity: checkingUpdate ? 0.6 : 1,
+                }}
+              >
+                <IonIcon icon={refreshOutline} style={{ fontSize: '17px' }} />
+                {checkingUpdate ? 'Buscando...' : 'Buscar versión'}
+              </button>
+
+              <button
+                onClick={() => handleDownloadApk(remoteVersion || pkg.version)}
+                className="duo-btn duo-btn-primary"
+                style={{
+                  padding: '11px 12px',
+                  fontSize: '12.5px',
+                  gap: '6px',
+                }}
+              >
+                <IonIcon icon={downloadOutline} style={{ fontSize: '17px' }} />
+                Descargar APK
+              </button>
+            </div>
           </div>
 
           {/* Opciones de Reinicio y Ajustes */}

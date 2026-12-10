@@ -227,7 +227,7 @@
         <a href="https://github.com/joestark96/istqbGo" target="_blank" rel="noopener noreferrer" class="btn btn-outline nav-github">
           GitHub
         </a>
-        <a href="https://github.com/joestark96/istqbGo/raw/main/testingo-istqb.apk" class="btn btn-blue">
+        <a href="./downloads/istqbgo-v1.1.0.apk" download="istqbgo-v1.1.0.apk" onclick="downloadApk(event)" class="btn btn-blue">
           ⬇ APK
         </a>
         <a href="./app/" class="btn btn-green">
@@ -246,7 +246,7 @@
         Aprende fundamentos de testing, técnicas de caja negra y blanca, gestión de riesgos y enfoques ágiles paso a paso al estilo Duolingo, con tu nutria QA compañera.
       </p>
       <div class="hero-cta">
-        <a href="https://github.com/joestark96/istqbGo/raw/main/testingo-istqb.apk" class="btn btn-blue">
+        <a href="./downloads/istqbgo-v1.1.0.apk" download="istqbgo-v1.1.0.apk" onclick="downloadApk(event)" class="btn btn-blue">
           📱 Descargar APK Android (v1.1.0)
         </a>
         <a href="./app/" class="btn btn-green">
@@ -298,5 +298,20 @@
       <a href="https://github.com/joestark96/istqbGo" style="color: var(--blue);">github.com/joestark96/istqbGo</a>
     </div>
   </footer>
+  <script>
+    function downloadApk(e) {
+      e.preventDefault();
+      var localUrl = './downloads/istqbgo-v1.1.0.apk';
+      var a = document.createElement('a');
+      a.href = localUrl;
+      a.setAttribute('download', 'istqbgo-v1.1.0.apk');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() {
+        window.location.href = localUrl;
+      }, 300);
+    }
+  </script>
 </body>
 </html>
