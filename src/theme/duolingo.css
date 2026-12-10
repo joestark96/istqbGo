@@ -1,0 +1,262 @@
+/* Estilos Globales Estilo Duolingo para istqbGo */
+
+:root {
+  --duo-green: #58CC02;
+  --duo-green-border: #46A302;
+  --duo-blue: #1CB0F6;
+  --duo-blue-border: #1899D6;
+  --duo-orange: #FF9600;
+  --duo-orange-border: #E58500;
+  --duo-red: #FF4B4B;
+  --duo-red-border: #EA2B2B;
+  --duo-purple: #CE82FF;
+  --duo-purple-border: #A55EEA;
+  --duo-gray: #E5E5E5;
+  --duo-gray-text: #777777;
+  --duo-dark: #3C3C3C;
+
+  --app-bg: #FAFAFA;
+  --app-surface: #FFFFFF;
+  --app-surface-alt: #F7F7F7;
+  --app-border: #E5E5E5;
+  --app-text: #3C3C3C;
+  --app-text-muted: #777777;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html.dark,
+body.dark {
+  --app-bg: #131F24;
+  --app-surface: #1B2B33;
+  --app-surface-alt: #22353F;
+  --app-border: #2E4450;
+  --app-text: #F1F5F9;
+  --app-text-muted: #94A3B8;
+
+  --ion-background-color: #131F24;
+  --ion-background-color-rgb: 19, 31, 36;
+  --ion-text-color: #F1F5F9;
+  --ion-text-color-rgb: 241, 245, 249;
+  --ion-toolbar-background: #1B2B33;
+  --ion-card-background: #1B2B33;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark ion-content {
+  --background: #131F24 !important;
+  --color: #F1F5F9 !important;
+}
+
+html.dark ion-modal {
+  --background: #1B2B33;
+  --color: #F1F5F9;
+}
+
+html.dark ion-tab-bar {
+  --background: #1B2B33;
+  border-top: 2px solid #2E4450;
+}
+
+html.dark ion-tab-button {
+  --color: #7D93A1;
+  --color-selected: #58CC02;
+}
+
+/* Dark mode overrides for inline light cards/text */
+html.dark .app-card {
+  background: var(--app-surface) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+html.dark .choice-card:not(.choice-card-selected) {
+  background: #1B2B33 !important;
+  border-color: #2E4450 !important;
+  box-shadow: 0 3px 0 #2E4450 !important;
+  color: #E2E8F0 !important;
+}
+
+html.dark .choice-card:not(.choice-card-selected):hover {
+  background: #22353F !important;
+}
+
+html.dark .word-chip:not(.word-chip-selected) {
+  background: #1B2B33 !important;
+  border-color: #2E4450 !important;
+  box-shadow: 0 3px 0 #2E4450 !important;
+  color: #E2E8F0 !important;
+}
+
+html.dark input,
+html.dark select {
+  color: var(--app-text);
+}
+
+/* Duolingo 3D Button Components */
+.duo-btn {
+  border: none;
+  outline: none;
+  border-radius: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, filter 0.1s ease;
+  user-select: none;
+}
+
+.duo-btn:active {
+  transform: translateY(3px) !important;
+}
+
+.duo-btn-primary {
+  background-color: var(--duo-green);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--duo-green-border);
+}
+
+.duo-btn-primary:active {
+  box-shadow: 0 1px 0 var(--duo-green-border) !important;
+}
+
+.duo-btn-secondary {
+  background-color: var(--duo-blue);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--duo-blue-border);
+}
+
+.duo-btn-secondary:active {
+  box-shadow: 0 1px 0 var(--duo-blue-border) !important;
+}
+
+.duo-btn-danger {
+  background-color: var(--duo-red);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--duo-red-border);
+}
+
+.duo-btn-danger:active {
+  box-shadow: 0 1px 0 var(--duo-red-border) !important;
+}
+
+.duo-btn-ghost {
+  background-color: transparent;
+  color: #AFAFAF;
+  box-shadow: none;
+}
+
+.duo-btn-ghost:hover {
+  background-color: rgba(150, 150, 150, 0.12);
+  color: var(--app-text-muted);
+}
+
+/* Choice card hover */
+.choice-card:hover {
+  background-color: #F7F7F7;
+}
+
+.choice-card-selected:hover {
+  background-color: #DDF4FF !important;
+}
+
+/* Duolingo Path Node (Circle button in curriculum tree) */
+.path-node {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+  user-select: none;
+}
+
+.path-node:active {
+  transform: translateY(4px) scale(0.96) !important;
+}
+
+.path-node-active {
+  animation: pulseNode 2.2s infinite ease-in-out;
+}
+
+.path-node-locked {
+  background-color: #E5E5E5 !important;
+  box-shadow: 0 6px 0 #CECECE !important;
+  cursor: not-allowed !important;
+}
+
+html.dark .path-node-locked {
+  background-color: #263944 !important;
+  box-shadow: 0 6px 0 #1A2830 !important;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    box-shadow: 0 6px 0 var(--node-dark), 0 0 0 0 rgba(88, 204, 2, 0.4);
+  }
+  50% {
+    box-shadow: 0 6px 0 var(--node-dark), 0 0 0 12px rgba(88, 204, 2, 0);
+  }
+}
+
+/* Tab Bar Duolingo */
+ion-tab-bar {
+  --background: #FFFFFF;
+  border-top: 2px solid #E5E5E5;
+  height: 64px;
+}
+
+ion-tab-button {
+  --color: #AFAFAF;
+  --color-selected: #58CC02;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E5E5;
+  border-radius: 3px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2E4450;
+}

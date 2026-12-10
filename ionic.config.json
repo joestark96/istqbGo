@@ -1,0 +1,7 @@
+{
+  "name": "istqb-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
