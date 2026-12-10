@@ -12,6 +12,8 @@ import {
   cloudUploadOutline,
   informationCircleOutline,
   sparklesOutline,
+  refreshOutline,
+  downloadOutline,
 } from 'ionicons/icons';
 import { HeaderBar } from '../components/HeaderBar';
 import { storageService } from '../services/storageService';
@@ -35,6 +37,9 @@ export const ProfilePage: React.FC = () => {
   const [reminderTime, setReminderTime] = useState<string>(notificationService.getReminderTime());
   const [lastBackup, setLastBackup] = useState<string | null>(backupService.getLastBackupDate());
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState<boolean>(false);
+  const [updateStatus, setUpdateStatus] = useState<'idle' | 'up-to-date' | 'available' | 'error'>('idle');
+  const [remoteVersion, setRemoteVersion] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -137,6 +142,46 @@ export const ProfilePage: React.FC = () => {
     storageService.refillHearts(0);
     soundService.playLevelUp();
     showNotice('¡Vidas recargadas al máximo (5/5)!');
+  };
+
+  const isNewerVersion = (remote: string, current: string): boolean => {
+    const r = remote.split('.').map(n => parseInt(n, 10) || 0);
+    const c = current.split('.').map(n => parseInt(n, 10) || 0);
+    for (let i = 0; i < Math.max(r.length, c.length); i++) {
+      const rv = r[i] || 0;
+      const cv = c[i] || 0;
+      if (rv > cv) return true;
+      if (rv < cv) return false;
+    }
+    return false;
+  };
+
+  const handleCheckUpdate = async () => {
+    soundService.playClick();
+    setCheckingUpdate(true);
+    setUpdateStatus('idle');
+    try {
+      const res = await fetch(
+        `https://raw.githubusercontent.com/joestark96/istqbGo/main/package.json?t=${Date.now()}`,
+        { cache: 'no-store' }
+      );
+      if (!res.ok) throw new Error('Network error');
+      const data = await res.json();
+      const latest = String(data.version || pkg.version);
+      setRemoteVersion(latest);
+      if (isNewerVersion(latest, pkg.version)) {
+        setUpdateStatus('available');
+        soundService.playLevelUp();
+      } else {
+        setUpdateStatus('up-to-date');
+        soundService.playCorrect();
+      }
+    } catch {
+      setUpdateStatus('error');
+      soundService.playWrong();
+    } finally {
+      setCheckingUpdate(false);
+    }
   };
 
   return (
@@ -473,7 +518,7 @@ export const ProfilePage: React.FC = () => {
             })}
           </div>
 
-          {/* Información de Versión */}
+          {/* Información de Versión y Actualizaciones */}
           <div
             className="app-card"
             style={{
@@ -483,36 +528,117 @@ export const ProfilePage: React.FC = () => {
               padding: '16px',
               marginBottom: '20px',
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
+              flexDirection: 'column',
+              gap: '12px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <IonIcon icon={informationCircleOutline} style={{ fontSize: '24px', color: '#1CB0F6' }} />
-              <div>
-                <div style={{ fontWeight: 800, fontSize: '14.5px', color: 'var(--app-text)' }}>
-                  istqbGo • Versión {pkg.version}
-                </div>
-                <div style={{ fontSize: '12px', color: 'var(--app-text-muted)' }}>
-                  Syllabus ISTQB® CTFL v4.0 • Compilación estable
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <IonIcon icon={informationCircleOutline} style={{ fontSize: '24px', color: '#1CB0F6' }} />
+                <div>
+                  <div style={{ fontWeight: 800, fontSize: '14.5px', color: 'var(--app-text)' }}>
+                    istqbGo • Versión {pkg.version}
+                  </div>
+                  <div style={{ fontSize: '12px', color: 'var(--app-text-muted)' }}>
+                    Syllabus ISTQB® CTFL v4.0 • Compilación estable
+                  </div>
                 </div>
               </div>
+              <span
+                style={{
+                  background: 'rgba(88, 204, 2, 0.15)',
+                  color: '#58CC02',
+                  fontWeight: 900,
+                  fontSize: '12px',
+                  padding: '4px 10px',
+                  borderRadius: '10px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  flexShrink: 0,
+                }}
+              >
+                <IonIcon icon={sparklesOutline} /> v{pkg.version}
+              </span>
             </div>
-            <span
+
+            {updateStatus === 'up-to-date' && (
+              <div
+                style={{
+                  background: 'rgba(88, 204, 2, 0.12)',
+                  border: '1.5px solid rgba(88, 204, 2, 0.35)',
+                  borderRadius: '12px',
+                  padding: '10px 12px',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  color: '#58CC02',
+                }}
+              >
+                ✅ Tienes la última versión instalada (actual: v{pkg.version} / GitHub: v{remoteVersion}).
+              </div>
+            )}
+
+            {updateStatus === 'available' && (
+              <div
+                style={{
+                  background: 'rgba(28, 176, 246, 0.12)',
+                  border: '1.5px solid rgba(28, 176, 246, 0.4)',
+                  borderRadius: '12px',
+                  padding: '12px',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  color: 'var(--app-text)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <span>
+                  🚀 ¡Nueva versión disponible! Actual: <strong>v{pkg.version}</strong> → Nueva: <strong>v{remoteVersion}</strong>
+                </span>
+                <a
+                  href="https://github.com/joestark96/istqbGo/raw/main/testingo-istqb.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="duo-btn duo-btn-primary"
+                  style={{ padding: '10px 14px', fontSize: '13px', gap: '6px', textDecoration: 'none' }}
+                >
+                  <IonIcon icon={downloadOutline} style={{ fontSize: '17px' }} />
+                  Descargar nuevo APK (v{remoteVersion})
+                </a>
+              </div>
+            )}
+
+            {updateStatus === 'error' && (
+              <div
+                style={{
+                  background: 'rgba(255, 75, 75, 0.12)',
+                  border: '1.5px solid rgba(255, 75, 75, 0.35)',
+                  borderRadius: '12px',
+                  padding: '10px 12px',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  color: '#FF4B4B',
+                }}
+              >
+                ⚠️ No se pudo verificar en GitHub. Revisa tu conexión a internet.
+              </div>
+            )}
+
+            <button
+              onClick={handleCheckUpdate}
+              disabled={checkingUpdate}
+              className="duo-btn duo-btn-secondary"
               style={{
-                background: 'rgba(88, 204, 2, 0.15)',
-                color: '#58CC02',
-                fontWeight: 900,
-                fontSize: '12px',
-                padding: '4px 10px',
-                borderRadius: '10px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
+                padding: '11px 14px',
+                fontSize: '13.5px',
+                gap: '8px',
+                opacity: checkingUpdate ? 0.6 : 1,
               }}
             >
-              <IonIcon icon={sparklesOutline} /> v{pkg.version}
-            </span>
+              <IonIcon icon={refreshOutline} style={{ fontSize: '18px' }} />
+              {checkingUpdate ? 'Verificando versión...' : 'Verificar si hay nueva versión'}
+            </button>
           </div>
 
           {/* Opciones de Reinicio y Ajustes */}
